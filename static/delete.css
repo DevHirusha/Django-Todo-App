@@ -1,0 +1,250 @@
+/*  GLOBAL STYLES */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+}
+
+/*  BACKGROUND */
+
+.delete-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(120deg, rgba(8, 35, 22, 0.88), rgba(14, 65, 38, 0.78)),
+    url("/static/images/background.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/*  MAIN CONTAINER */
+
+.delete-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+/*  DELETE CARD */
+
+.delete-card {
+  width: 100%;
+  max-width: 510px;
+
+  background: #ffffff;
+  padding: 45px;
+
+  border-radius: 24px;
+
+  text-align: center;
+
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+
+  animation: deleteFadeIn 0.5s ease;
+}
+
+/*  DELETE ICON */
+
+.delete-icon {
+  width: 85px;
+  height: 85px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 0 auto 25px;
+
+  background: #fee2e2;
+  color: #dc2626;
+
+  border-radius: 25px;
+
+  font-size: 34px;
+}
+
+/*  HEADING */
+
+.delete-label {
+  color: #16a34a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.delete-card h1 {
+  color: #172b20;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 13px 0;
+}
+
+.delete-description {
+  color: #87948b;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 350px;
+  margin: 0 auto 28px;
+}
+
+/* TASK PREVIEW */
+
+.task-preview {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 18px;
+
+  background: #f8faf9;
+  border: 1px solid #e5eee7;
+  border-radius: 13px;
+
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+.task-preview > i {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #dcfce7;
+  color: #16a34a;
+
+  border-radius: 12px;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.preview-label {
+  color: #94a39a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.task-preview h3 {
+  color: #172b20;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+/* BUTTONS */
+
+.delete-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confirm-delete,
+.cancel-delete {
+  width: 100%;
+  min-height: 49px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  border-radius: 10px;
+
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.confirm-delete {
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+}
+
+.confirm-delete:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
+}
+
+.cancel-delete {
+  background: #f1f5f2;
+  color: #475569;
+  border: 1px solid #e2e8e4;
+  text-decoration: none;
+}
+
+.cancel-delete:hover {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #bbf7d0;
+}
+
+/* FOOTER */
+
+.delete-footer {
+  margin-top: 28px;
+  padding-top: 20px;
+
+  border-top: 1px solid #edf1ee;
+
+  color: #94a39a;
+  font-size: 11px;
+}
+
+.delete-footer i {
+  color: #16a34a;
+  margin-right: 5px;
+}
+
+/*  ANIMATION */
+
+@keyframes deleteFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*  RESPONSIVE */
+
+@media (max-width: 550px) {
+  .delete-card {
+    padding: 30px 22px;
+  }
+
+  .delete-card h1 {
+    font-size: 27px;
+  }
+
+  .delete-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 28px;
+  }
+}
