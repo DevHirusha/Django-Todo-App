@@ -482,4 +482,27 @@ body {
     width: 100%;
     justify-content: flex-end;
   }
+  /* TASK TIME */
+  .task-time {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .task-time span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    background: #f0fdf4;
+    color: #15803d;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .task-time i {
+    color: #16a34a;
+  }
 }
