@@ -505,4 +505,19 @@ body {
   .task-time i {
     color: #16a34a;
   }
+  /* TASK CREATED DATE */
+  .task-created {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    color: #94a39a;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .task-created i {
+    color: #16a34a;
+    font-size: 12px;
+  }
 }

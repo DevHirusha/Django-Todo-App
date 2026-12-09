@@ -176,6 +176,13 @@
 
                   {% endif %}
 
+                  <!-- CREATED DATE & TIME -->
+                  <div class="task-created">
+                    <i class="fa-regular fa-calendar-plus"></i>
+
+                    <span> Created: {{ task.created_at|date:"M d | Y" }} </span>
+                  </div>
+
                   <!-- TASK TIME -->
                   <div class="task-time">
                     {% if task.start_time %}
