@@ -1,7 +1,27 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Todo
+from .form import TodoForm, UpdateTodoForm
 
 
 def home(request):
+    if request.method == 'POST':
+        form = TodoForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = TodoForm()
     tasks = Todo.objects.all()
-    return render(request, "home.html", {"tasks": tasks})
+    return render(request, "home.html", {"tasks": tasks, "form": form})
+
+def update(request, id):
+    task = get_object_or_404(Todo, id=id)
+    if request.method == 'POST':
+        form = UpdateTodoForm(request.POST, instance=task)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = UpdateTodoForm(instance=task)
+    return render(request, "update.html", {"form": form, "task": task})
+
