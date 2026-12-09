@@ -1,27 +1,200 @@
+
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo - Home</title>
+
+    <title>My Tasks | Todo App</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    <h1>My Tasks</h1>
-    <form  action="" method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button class="submit" type="submit">Add Task</button>
-    </form>
-    <div>
-        {% for task in tasks %}
-           <h2>{{ task }}</h2>
-           <div>
-               <a href="{% url 'update' id=task.id %}">Edit</a>
-                <a href="{% url 'delete' id=task.id %}">Delete</a>
-           </div>
-           {% empty %}
-               <h2>No tasks available.</h2>
-        {% endfor %}
-    </div>
+
+    <div class="page-background"></div>
+
+    <main class="container">
+
+        // HEADER 
+        <header class="header">
+            <div class="header-content">
+                <span class="subtitle">
+                    <i class="fa-solid fa-bolt"></i>
+                    STAY ORGANIZED
+                </span>
+
+                <h1>My Tasks<span>.</span></h1>
+                <p>Manage your daily tasks and stay productive.</p>
+            </div>
+
+            <div class="task-icon">
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+        </header>
+
+        // TWO COLUMN LAYOUT 
+        <div class="dashboard-layout">
+
+          // LEFT SIDE: ADD TASK FORM 
+            <section class="form-section">
+
+                <div class="form-heading">
+                    <div class="form-icon">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+
+                    <div>
+                        <h2>Create a New Task</h2>
+                        <p>What do you need to get done today?</p>
+                    </div>
+                </div>
+
+                <form action="" method="POST" class="task-form">
+                    {% csrf_token %}
+
+                    <div class="input-group">
+                        <label for="{{ form.title.id_for_label }}">
+                            <i class="fa-solid fa-heading"></i>
+                            Task Title
+                        </label>
+
+                        {{ form.title }}
+
+                        {% for error in form.title.errors %}
+                            <small class="error-message">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="input-group">
+                        <label for="{{ form.description.id_for_label }}">
+                            <i class="fa-solid fa-align-left"></i>
+                            Task Description
+                        </label>
+
+                        {{ form.description }}
+
+                        {% for error in form.description.errors %}
+                            <small class="error-message">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <button class="submit" type="submit">
+                        <i class="fa-solid fa-plus"></i>
+                        Add New Task
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    Stay focused. One task at a time!
+                </div>
+
+            </section>
+
+           // RIGHT SIDE: TASK LIST 
+            <section class="tasks-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-subtitle">YOUR WORKSPACE</span>
+                        <h2>My Tasks</h2>
+                        <p>Keep track of everything that matters.</p>
+                    </div>
+
+                    <div class="task-label">
+                        <i class="fa-solid fa-layer-group"></i>
+                        {{ tasks|length }} Tasks
+                    </div>
+                </div>
+
+                // TASK CARDS 
+                <div class="task-list">
+
+                    {% for task in tasks %}
+
+                        <div class="task-card">
+
+                            <div class="task-content">
+
+                                <div class="check-circle">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+
+                                <div class="task-details">
+                                    <h3>{{ task.title }}</h3>
+
+                                    {% if task.description %}
+                                        <p>{{ task.description }}</p>
+                                    {% else %}
+                                        <p class="no-description">
+                                            No description available.
+                                        </p>
+                                    {% endif %}
+                                </div>
+
+                            </div>
+
+                            <div class="task-actions">
+
+                                <a href="{% url 'update' id=task.id %}" class="edit-btn">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'delete' id=task.id %}" class="delete-btn">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                            </div>
+
+                            <h3>No Tasks Yet!</h3>
+
+                            <p>
+                                You haven't added any tasks yet.
+                                Start by creating your first task.
+                            </p>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        </div>
+
+        // FOOTER 
+        <footer class="footer">
+            <p>
+                Designed with <i class="fa-solid fa-heart"></i> by You
+            </p>
+
+            <small>
+                Copyright &copy; {% now "Y" %} My Todo App. All rights reserved.
+            </small>
+        </footer>
+
+    </main>
+
 </body>
 </html>
