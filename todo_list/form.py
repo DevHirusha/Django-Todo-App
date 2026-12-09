@@ -10,3 +10,4 @@ class UpdateTodoForm(forms.ModelForm):
     class Meta:
         model = Todo
         fields = ['title']
+
