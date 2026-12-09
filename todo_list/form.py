@@ -5,7 +5,7 @@ from .models import Todo
 class TodoForm(forms.ModelForm):
     class Meta:
         model = Todo
-        fields = ["title", "description"]
+        fields = ["title", "description", "start_time", "end_time"]
 
         widgets = {
             "title": forms.TextInput(
@@ -19,13 +19,23 @@ class TodoForm(forms.ModelForm):
                     "rows": 4,
                 }
             ),
+            "start_time": forms.TimeInput(
+                attrs={
+                    "type": "time",
+                }
+            ),
+            "end_time": forms.TimeInput(
+                attrs={
+                    "type": "time",
+                }
+            ),
         }
 
 
 class UpdateTodoForm(forms.ModelForm):
     class Meta:
         model = Todo
-        fields = ["title", "description"]
+        fields = ["title", "description", "start_time", "end_time"]
 
         widgets = {
             "title": forms.TextInput(
@@ -37,6 +47,16 @@ class UpdateTodoForm(forms.ModelForm):
                 attrs={
                     "placeholder": "Update task description...",
                     "rows": 4,
+                }
+            ),
+            "start_time": forms.TimeInput(
+                attrs={
+                    "type": "time",
+                }
+            ),
+            "end_time": forms.TimeInput(
+                attrs={
+                    "type": "time",
                 }
             ),
         }
