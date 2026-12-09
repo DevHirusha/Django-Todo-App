@@ -25,3 +25,10 @@ def update(request, id):
         form = UpdateTodoForm(instance=task)
     return render(request, "update.html", {"form": form, "task": task})
 
+def delete(request, id):
+    task = get_object_or_404(Todo, id=id)
+    if request.method == 'POST':
+        task.delete()
+        return redirect('home')
+    return render(request, "delete.html", {"task": task})
+        
